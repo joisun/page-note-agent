@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "allowJs": true,
+    "noEmit": true,
+    "paths": {
+      "@/*": [
+        "./popup/src/*"
+      ]
+    },
+    "types": [
+      "chrome",
+      "node"
+    ]
+  },
+  "include": [
+    "popup/src",
+    "vite.config.ts",
+    "extension/note-panel-entry.tsx",
+    "extension/note-panel-model.js",
+    "extension/note-panel-layout.js"
+  ]
+}

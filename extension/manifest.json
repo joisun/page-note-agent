@@ -1,0 +1,97 @@
+{
+  "manifest_version": 3,
+  "name": "Page Note Agent",
+  "version": "0.13.1",
+  "description": "在页面标注并向指定的 Codex 工作会话提交修复任务。",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "alarms",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Page Note Agent"
+  },
+  "commands": {
+    "toggle-picker": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "开始或停止页面标注"
+    },
+    "screenshot-note": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "截图并添加图片意见"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost/*",
+        "https://localhost/*",
+        "http://127.0.0.1/*",
+        "https://127.0.0.1/*",
+        "http://*.localhost/*",
+        "https://*.localhost/*",
+        "http://[::1]/*",
+        "http://0.0.0.0/*",
+        "http://*.local/*",
+        "https://*.local/*",
+        "http://*.test/*",
+        "https://*.test/*",
+        "file:///*"
+      ],
+      "js": [
+        "inspector.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "http://localhost/*",
+        "https://localhost/*",
+        "http://127.0.0.1/*",
+        "https://127.0.0.1/*",
+        "http://*.localhost/*",
+        "https://*.localhost/*",
+        "http://[::1]/*",
+        "http://0.0.0.0/*",
+        "http://*.local/*",
+        "https://*.local/*",
+        "http://*.test/*",
+        "https://*.test/*",
+        "file:///*"
+      ],
+      "js": [
+        "theme.js",
+        "drawing.js",
+        "note-panel.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

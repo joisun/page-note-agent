@@ -1,0 +1,48 @@
+{
+  "name": "pinpoint-bridge",
+  "version": "0.7.2",
+  "mcpName": "io.github.gowtham012/pinpoint",
+  "description": "Point at an element in your running app (browser or iOS Simulator), say what should change, and your coding agent gets it over MCP.",
+  "type": "module",
+  "bin": {
+    "pinpoint-bridge": "cli.js"
+  },
+  "main": "./daemon.js",
+  "scripts": {
+    "start": "node cli.js",
+    "mcp": "node cli.js mcp"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^3.25.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "claude-code",
+    "cursor",
+    "codex",
+    "frontend",
+    "ios",
+    "react-native",
+    "annotations",
+    "developer-tools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gowtham012/PinPoint.git",
+    "directory": "bridge"
+  },
+  "bugs": {
+    "url": "https://github.com/gowtham012/PinPoint/issues"
+  },
+  "homepage": "https://github.com/gowtham012/PinPoint#readme",
+  "files": [
+    "*.js",
+    "*.html",
+    "README.md"
+  ]
+}

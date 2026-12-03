@@ -1,0 +1,5 @@
+/* The selection cursor follows the shared theme without changing the page's own colors. */
+html.pinpoint-picking,
+html.pinpoint-picking * {
+  cursor: var(--page-note-cursor, crosshair) !important;
+}
